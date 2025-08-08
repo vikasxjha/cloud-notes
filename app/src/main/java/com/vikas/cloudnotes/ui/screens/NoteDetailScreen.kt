@@ -31,6 +31,7 @@ import kotlinx.coroutines.launch
 fun NoteDetailScreen(
     noteId: String,
     onNavigateBack: () -> Unit,
+    extractedText: String? = null,
     notesViewModel: NotesViewModel = viewModel()
 ) {
     val context = LocalContext.current
@@ -45,6 +46,14 @@ fun NoteDetailScreen(
     var showExportMenu by remember { mutableStateOf(false) }
 
     val isNewNote = noteId == "new"
+
+    // Handle extracted text from OCR
+    LaunchedEffect(extractedText) {
+        if (extractedText != null && isNewNote) {
+            title = "Scanned Document"
+            richTextState.value = richTextState.value.setPlainText(extractedText)
+        }
+    }
 
     // Load existing note if editing
     LaunchedEffect(noteId) {

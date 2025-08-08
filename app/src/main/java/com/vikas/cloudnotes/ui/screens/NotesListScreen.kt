@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.LightMode
@@ -33,6 +34,7 @@ fun NotesListScreen(
     onNavigateToAuth: () -> Unit,
     onNavigateToNote: (String) -> Unit,
     onCreateNote: () -> Unit,
+    onScanDocument: () -> Unit,
     authViewModel: AuthViewModel = viewModel(),
     notesViewModel: NotesViewModel = viewModel()
 ) {
@@ -83,13 +85,30 @@ fun NotesListScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = onCreateNote
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Create note"
-                )
+                // Scan Document FAB
+                FloatingActionButton(
+                    onClick = onScanDocument,
+                    containerColor = MaterialTheme.colorScheme.secondary
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CameraAlt,
+                        contentDescription = "Scan document"
+                    )
+                }
+
+                // Create Note FAB
+                FloatingActionButton(
+                    onClick = onCreateNote
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Create note"
+                    )
+                }
             }
         }
     ) { paddingValues ->
