@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "207884813229",
+    "project_id": "cloudnote-329f4",
+    "storage_bucket": "cloudnote-329f4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207884813229:android:936ad369c4d3d529851724",
+        "android_client_info": {
+          "package_name": "com.vikas.cloudnotes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmYPBhYGOQMl_Asnb6-RemY9UL9-j6Lh0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+
