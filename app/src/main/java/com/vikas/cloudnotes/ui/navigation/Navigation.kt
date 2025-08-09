@@ -78,7 +78,7 @@ fun CloudNotesNavGraph(
                 onNavigateBack = {
                     navController.popBackStack()
                 },
-                onTextExtracted = { text ->
+                onNavigateToNewNote = { text ->
                     extractedTextState.value = text // Store the extracted text
                     navController.navigate(Screen.NoteDetail.createRoute()) {
                         popUpTo(Screen.NotesList.route)

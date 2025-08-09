@@ -42,7 +42,7 @@ import java.nio.ByteBuffer
 @Composable
 fun DocumentScanScreen(
     onNavigateBack: () -> Unit,
-    onTextExtracted: (String) -> Unit
+    onNavigateToNewNote: (String) -> Unit
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -56,9 +56,8 @@ fun DocumentScanScreen(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // State for auto-redirect countdown
-    var countdown by remember { mutableStateOf<Int?>(null) }
-    var hasRedirected by remember { mutableStateOf(false) }
+    // State to prevent multiple navigations
+    var hasNavigated by remember { mutableStateOf(false) }
 
     // Cleanup OCR repository when screen is disposed
     DisposableEffect(Unit) {
@@ -67,26 +66,16 @@ fun DocumentScanScreen(
         }
     }
 
-    // Handle successful OCR with countdown
+    // Handle successful OCR - immediately navigate to note detail screen
     LaunchedEffect(uiState.extractedText) {
         uiState.extractedText?.let { text ->
-            if (!hasRedirected) {
-                // Show success toast when OCR is complete
-                Toast.makeText(context, "SCAN SUCCESSFUL... Redirecting in 3 seconds", Toast.LENGTH_LONG).show()
+            if (!hasNavigated && text.isNotBlank()) {
+                hasNavigated = true
+                // Show success toast
+                Toast.makeText(context, "Scan successful! Opening note...", Toast.LENGTH_SHORT).show()
 
-                // Start countdown
-                countdown = 3
-                repeat(3) { i ->
-                    kotlinx.coroutines.delay(1000) // 1 second delay
-                    countdown = 3 - (i + 1)
-                }
-
-                // Auto-redirect after countdown if still on this screen
-                if (!hasRedirected) {
-                    hasRedirected = true
-                    onTextExtracted(text)
-                    onNavigateBack()
-                }
+                // Immediately navigate to new note with extracted text
+                onNavigateToNewNote(text)
             }
         }
     }
